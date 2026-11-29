@@ -6,7 +6,10 @@
 std::string format_time(double seconds_total) {
 	// Use doubles to handle extreme values, e.g. 1e+40 seconds.
 
-	assert(seconds_total > 0);
+	if (!isfinite(seconds_total) || seconds_total < 0) {
+		throw std::invalid_argument("format_time: called with infinite "
+			"or negative time.");
+	}
 
 	double secs = fmod(seconds_total, 60);
 	double x = (seconds_total - secs) / 60.0;
