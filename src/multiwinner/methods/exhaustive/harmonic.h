@@ -49,6 +49,9 @@ class harmonic_voting_eval : public scored_method {
 		}
 
 		harmonic_voting_eval(double delta_in) {
+			// Delta values below zero make no sense because the
+			// negative sign would actively punish the election of
+			// more candidates that voters prefer or rate highly.
 			if (delta_in < 0) {
 				throw std::invalid_argument("Harmonic voting: "
 					"delta can't be negative");

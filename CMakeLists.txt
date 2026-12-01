@@ -118,6 +118,7 @@ add_library(qe_election_methods
 	src/multiwinner/helper/errors.cc
 	src/multiwinner/methods/auction.cc
 	src/multiwinner/methods/exhaustive/runners.cc
+	src/multiwinner/methods/exhaustive/quota_helper.cc
 	src/multiwinner/methods/exhaustive/scored_method.cc
 	src/multiwinner/methods/compat_qbuck.cc
 	src/multiwinner/methods/dhwl.cc
@@ -148,6 +149,7 @@ add_library(qe_election_methods
 	src/multiwinner/methods/stv.cc
 	src/multiwinner/pr_measures/binary.cc
 	src/multiwinner/pr_measures/clustering.cc
+	src/multiwinner/pr_measures/droop.cc
 	src/multiwinner/pr_measures/normal_fit.cc
 	src/multiwinner/score_aggregation/leximin_scores.cc
 	src/stats/multiwinner/convex_hull.cc
