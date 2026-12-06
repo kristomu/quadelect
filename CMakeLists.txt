@@ -171,6 +171,7 @@ add_library(qe_election_methods
 	src/singlewinner/dmt/ifpp_like.cc
 	src/singlewinner/dmt/res_minmax.cc
 	src/singlewinner/dmt/strat_ifpp.cc
+	src/singlewinner/dmt/top_vote_path.cc
 	src/singlewinner/dmt/resistant/subelections.cc
 	src/singlewinner/elimination/auto_runoff.cc
 	src/singlewinner/elimination/elimination.cc
@@ -403,7 +404,8 @@ add_executable(run_tests
 	src/multiwinner/score_aggregation/tests/leximin_scores.cc
 	src/multiwinner/methods/tests/shuntsstv.cc
 	src/multiwinner/methods/tests/prop_ordering.cc
-	src/multiwinner/methods/exhaustive/tests/lcr.cc)
+	src/multiwinner/methods/exhaustive/tests/lcr.cc
+	src/singlewinner/tests/dmt/top_vote_path.cc)
 target_link_libraries(run_tests qe_election_methods quadelect_lib GTest::gtest_main)
 
 include(GoogleTest)
