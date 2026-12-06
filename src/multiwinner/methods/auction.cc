@@ -122,9 +122,8 @@ int r_auction::elect_and_update(std::vector<bool> & elected,
 	return (record_pos); // next winner
 }
 
-council_t r_auction::get_council(size_t council_size,
-	size_t num_candidates,
-	const election_t & ballots) const {
+council_t r_auction::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	std::vector<bool> elected(num_candidates, false);
 	// Denomination makes no difference, so let's have the standard weight

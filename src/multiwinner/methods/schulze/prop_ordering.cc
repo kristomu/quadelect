@@ -330,7 +330,7 @@ council_t SchulzePOCalc::analyze_and_get_outcome(size_t council_size) {
 }
 
 council_t SchulzePropOrdering::get_ordered_council(
-	size_t num_candidates, const election_t & ballots) const {
+	const election_t & ballots, size_t num_candidates) const {
 
 	SchulzePOCalc calc;
 
@@ -340,16 +340,16 @@ council_t SchulzePropOrdering::get_ordered_council(
 
 }
 
-council_t SchulzePropOrdering::get_council(size_t council_size,
-	size_t num_candidates, const election_t & ballots) const {
+council_t SchulzePropOrdering::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	if (council_size > num_candidates) {
-		throw std::invalid_argument("Schulze prop. ordering: Too few candidates "
-			"for council.");
+		throw std::invalid_argument("Schulze prop. ordering: "
+			"Too few candidates for council.");
 	}
 
 	council_t outcome = get_ordered_council(
-			num_candidates, ballots);
+			ballots, num_candidates);
 
 	outcome.resize(council_size);
 

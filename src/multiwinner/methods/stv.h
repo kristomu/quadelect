@@ -33,8 +33,8 @@ class STV : public multiwinner_method {
 			size_t council_size) const;
 
 	public:
-		council_t get_council(size_t council_size,
-			size_t num_candidates, const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		STV(btr_type btr_stv_in) {
 			if (btr_stv_in > BTR_PLUR) {

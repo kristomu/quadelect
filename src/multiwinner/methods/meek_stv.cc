@@ -70,8 +70,8 @@ void MeekSTV::absorb_ballot_warren(const ballot_group & ballot,
 }
 
 // This can be turned into a boolean limiter that breaks early, but later.
-double MeekSTV::absolute_quota_error(const std::vector<double> &
-	cand_tally,
+double MeekSTV::absolute_quota_error(
+	const std::vector<double> & cand_tally,
 	const council_t & elected, double quota) const {
 
 	// Return the worst discrepancy from quota for those candidates that
@@ -92,9 +92,8 @@ double MeekSTV::absolute_quota_error(const std::vector<double> &
 }
 
 
-council_t MeekSTV::get_council(size_t council_size,
-	size_t num_candidates,
-	const election_t & ballots) const {
+council_t MeekSTV::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	// Algorithm: At each stage, a candidate is either elected, hopeful, or
 	// eliminated. Also, all candidates have an internal weighting.

@@ -560,8 +560,8 @@ std::set<int> mono_webster_c37::check_one_brute() const {
 	return (origc);
 }
 
-council_t mono_webster_c37::get_council(size_t council_size,
-	size_t num_candidates, const election_t & ballots) const {
+council_t mono_webster_c37::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	assert(council_size <= num_candidates);
 	assert(council_size <= num_candidates);

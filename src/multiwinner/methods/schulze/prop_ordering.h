@@ -29,10 +29,10 @@ class SchulzePropOrdering : public multiwinner_method {
 		// function gets a list of the candidates in the order
 		// that they are elected.
 		council_t get_ordered_council(
-			size_t num_candidates, const election_t & ballots) const;
+			const election_t & ballots, size_t num_candidates) const;
 
-		council_t get_council(size_t council_size,
-			size_t num_candidates, const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		std::string name() const {
 			return "Schulze proportional ordering";

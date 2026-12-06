@@ -36,8 +36,8 @@ size_t coalition_elimination::quota_limit(double total_weight,
 	return minimum;
 }
 
-council_t coalition_elimination::get_council(size_t council_size,
-	size_t num_candidates, const election_t & ballots) const {
+council_t coalition_elimination::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	// Get the elimination order from a Condorcet method. Perhaps
 	// ranked pairs would be superior here due to LIIA?

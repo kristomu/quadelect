@@ -16,25 +16,25 @@
 
 class QRangeSTV : public multiwinner_method {
 	private:
-		std::vector<double> count_score(size_t num_candidates,
-			const election_t & ballots,
+		std::vector<double> count_score(
+			const election_t & ballots, size_t num_candidates,
 			const std::list<double> & weights) const;
 
-		ordering get_possible_winners(size_t num_candidates,
-			const election_t & ballots,
+		ordering get_possible_winners(
+			const election_t & ballots, size_t num_candidates,
 			const std::list<double> & weights) const;
 
 		// Should be put elsewhere.
 		election_t normalize_ballots(
 			const election_t & input) const;
 
-		int elect_next(size_t council_size, size_t num_candidates,
+		int elect_next(election_t & altered_ballots,
 			std::vector<bool> & elected,
-			election_t & altered_ballots) const;
+			size_t num_candidates, size_t council_size) const;
 
 	public:
-		council_t get_council(size_t council_size, size_t num_candidates,
-			const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		std::string name() const {
 			return ("??Q-Range STV");

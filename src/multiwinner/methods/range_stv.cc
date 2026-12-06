@@ -1,7 +1,7 @@
 #include "range_stv.h"
 
-std::vector<double> LRangeSTV::count_score(size_t num_candidates,
-	const election_t & ballots,
+std::vector<double> LRangeSTV::count_score(
+	const election_t & ballots, size_t num_candidates,
 	const std::list<double> & weights) const {
 
 	std::list<double>::const_iterator wpos = weights.begin();
@@ -22,15 +22,15 @@ std::vector<double> LRangeSTV::count_score(size_t num_candidates,
 	assert(wpos == weights.end() && bgpos == ballots.end());
 
 
-	return (score);
+	return score;
 }
 
-ordering LRangeSTV::get_possible_winners(size_t num_candidates,
-	const election_t & ballots,
+ordering LRangeSTV::get_possible_winners(
+	const election_t & ballots, size_t num_candidates,
 	const std::list<double> & weights) const {
 
-	std::vector<double> raw_score = count_score(num_candidates, ballots,
-			weights);
+	std::vector<double> raw_score = count_score(ballots,
+			num_candidates, weights);
 
 	ordering out;
 
@@ -38,18 +38,18 @@ ordering LRangeSTV::get_possible_winners(size_t num_candidates,
 		out.insert(candscore(counter, raw_score[counter]));
 	}
 
-	return (out);
+	return out;
 }
 
-int LRangeSTV::elect_next(size_t council_size, size_t num_candidates,
+int LRangeSTV::elect_next(election_t & altered_ballots,
 	std::vector<bool> & elected,
-	election_t & altered_ballots) const {
+	size_t num_candidates, size_t council_size) const {
 
 	// Get count.
 	std::list<double> weights(altered_ballots.size(), 1);
 
-	std::vector<double> count = count_score(num_candidates,
-			altered_ballots, weights);
+	std::vector<double> count = count_score(altered_ballots,
+			num_candidates, weights);
 
 	// Find winner.
 	double record = -INFINITY;
@@ -66,7 +66,7 @@ int LRangeSTV::elect_next(size_t council_size, size_t num_candidates,
 
 	// If that was the last one, then there's no need to reweight.
 	if (council_size == 1) {
-		return (winner);
+		return winner;
 	}
 
 	// Get number of voters and reweight all.
@@ -108,23 +108,24 @@ int LRangeSTV::elect_next(size_t council_size, size_t num_candidates,
 		}
 	}
 
-	return (winner);
+	return winner;
 }
 
-council_t LRangeSTV::get_council(size_t council_size,
-	size_t num_candidates,
-	const election_t & ballots) const {
+council_t LRangeSTV::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	election_t x = ballots;
 
 	council_t council;
 	std::vector<bool> elected(num_candidates, false);
 
-	for (size_t counter = 0; counter < council_size; ++counter) {
+	for (size_t elected_cands = 0; elected_cands < council_size;
+		++elected_cands) {
+
 		// Ow, me side effects!
-		council.push_back(elect_next(council_size - counter,
-				num_candidates, elected, x));
+		council.push_back(elect_next(x, elected,
+				num_candidates, council_size - elected_cands));
 	}
 
-	return (council);
+	return council;
 }

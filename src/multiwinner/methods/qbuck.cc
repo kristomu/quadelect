@@ -4,8 +4,8 @@
 #include <limits>
 
 std::pair<bool, candscore> qltd_pr::get_first_above_quota(const
-	std::vector<std::vector<double> > &
-	positional_matrix, const std::vector<bool> & hopefuls,
+	std::vector<std::vector<double> > & positional_matrix,
+	const std::vector<bool> & hopefuls,
 	const double quota, double start_at, double & surplus) const {
 
 	// This is a reimplementation of QLTD, where we abort after reaching
@@ -176,11 +176,8 @@ bool qltd_pr::is_contributing(const ballot_group & ballot,
 	return false;
 }
 
-
-
-council_t qltd_pr::get_council(size_t council_size,
-	size_t num_candidates,
-	const election_t & ballots) const {
+council_t qltd_pr::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	// All start off as hopeful. As in usual Bucklin, count until some
 	// candidate is above the quota. Then determine the fractional vote

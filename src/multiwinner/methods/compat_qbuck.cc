@@ -329,8 +329,8 @@ std::vector<int> old_qltd_pr::QuotaBucklin(
 	return (allocated);
 }
 
-council_t old_qltd_pr::get_council(size_t council_size,
-	size_t num_candidates, const election_t & ballots) const {
+council_t old_qltd_pr::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	std::vector<std::vector<int> > translated = construct_old_ballots(ballots,
 			num_candidates);

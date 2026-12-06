@@ -831,9 +831,8 @@ council_t SchulzeSTVCalc::analyze_and_get_outcome() {
 
 }*/
 
-council_t SchulzeSTV::get_council(size_t council_size,
-	size_t num_candidates,
-	const election_t & ballots) const {
+council_t SchulzeSTV::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	if (council_size > num_candidates) {
 		throw std::invalid_argument("Schulze STV: Too few candidates "

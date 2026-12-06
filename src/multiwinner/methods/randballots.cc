@@ -4,8 +4,8 @@
 
 #include <iostream>
 
-council_t random_ballots::get_council(size_t council_size,
-	size_t num_candidates, const election_t & ballots) const {
+council_t random_ballots::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	// https://stackoverflow.com/a/38158887
 	std::vector<std::reference_wrapper<const ballot_group> >

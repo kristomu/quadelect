@@ -261,11 +261,10 @@ void mw_kemeny2_34e::recurse_ranking(const std::vector<q_ballot> & ballots,
 
 // Make properly recursive later
 
-council_t mw_kemeny2_34e::get_council(size_t council_size,
-	size_t num_candidates,
-	const election_t & vballots) const {
+council_t mw_kemeny2_34e::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
-	election_t compressed_ballots = btools.compress(vballots);
+	election_t compressed_ballots = btools.compress(ballots);
 
 	std::vector<int> rank(num_candidates, 0);
 	iota(rank.begin(), rank.end(), 0);

@@ -62,8 +62,8 @@ double set_webster::get_min_disallowed_factor(
 	return min_disallowed;
 }
 
-council_t set_webster::get_council(size_t council_size,
-	size_t num_candidates, const election_t & ballots) const {
+council_t set_webster::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	// Get the solid coalitions.
 	std::vector<coalition_data> solid_coalitions =

@@ -23,8 +23,8 @@
 class multiwinner_method {
 
 	public:
-		virtual council_t get_council(size_t council_size,
-			size_t num_candidates, const election_t & ballots) const = 0;
+		virtual council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const = 0;
 
 		virtual std::string name() const = 0;
 
@@ -42,8 +42,8 @@ class majoritarian_council : public multiwinner_method {
 		std::shared_ptr<election_method> base;
 
 	public:
-		council_t get_council(size_t council_size, size_t num_candidates,
-			const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		std::string name() const {
 			return ("Maj[" + base->name() + "]");
@@ -57,8 +57,8 @@ class majoritarian_council : public multiwinner_method {
 
 class random_council : public multiwinner_method {
 	public:
-		council_t get_council(size_t council_size, size_t num_candidates,
-			const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		std::string name() const {
 			return ("Random council");
@@ -80,8 +80,8 @@ class mult_ballot_reweighting : public multiwinner_method {
 		double A, B;
 
 	public:
-		council_t get_council(size_t council_size, size_t num_candidates,
-			const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		std::string name() const {
 			return ("ReweightM[" + base->name() + "]");
@@ -115,8 +115,8 @@ class addt_ballot_reweighting : public multiwinner_method {
 		std::shared_ptr<positional> base; // But not QLTD or Bucklin. But Range.
 
 	public:
-		council_t get_council(size_t council_size, size_t num_candidates,
-			const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		addt_ballot_reweighting(std::shared_ptr<positional> base_in) {
 			base = base_in;

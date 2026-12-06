@@ -56,8 +56,8 @@ class mw_kemeny2_34e : public multiwinner_method {
 			int numcands, int fact) const;
 
 	public:
-		council_t get_council(size_t council_size, size_t num_candidates,
-			const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		string name() const {
 			return ("SL-Kemeny (EXP, 34e)");

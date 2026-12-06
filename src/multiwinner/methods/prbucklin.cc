@@ -88,9 +88,8 @@ council_t set_pr_bucklin::count(
 	return (council);
 }
 
-council_t set_pr_bucklin::get_council(size_t council_size,
-	size_t num_candidates,
-	const election_t & ballots) const {
+council_t set_pr_bucklin::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	// Doesn't handle equal rank, etc.
 

@@ -4,8 +4,8 @@ std::vector<std::vector<bool> > mw_kemeny::tournament_matrix(
 	const std::vector<int> & rank,
 	size_t maxcand) const {
 
-	std::vector<std::vector<bool> > toRet(maxcand,std::vector<bool>(maxcand,
-			false));
+	std::vector<std::vector<bool> > toRet(
+		maxcand, std::vector<bool>(maxcand, false));
 
 	for (size_t counter = 0; counter < rank.size(); ++counter)
 		for (size_t sec = counter+1; sec < rank.size(); ++sec) {
@@ -16,19 +16,21 @@ std::vector<std::vector<bool> > mw_kemeny::tournament_matrix(
 }
 
 int mw_kemeny::p_distance(const std::vector<int> & a,
-	const std::vector<int> & b,
-	size_t maxcand) const {
+	const std::vector<int> & b, size_t maxcand) const {
 
-	std::vector<std::vector<bool> > cmat_a = tournament_matrix(a, maxcand),
-									cmat_b = tournament_matrix(b, maxcand);
+	std::vector<std::vector<bool> >
+	cmat_a = tournament_matrix(a, maxcand),
+	cmat_b = tournament_matrix(b, maxcand);
 
 	int mismatch_count = 0;
 
-	for (size_t counter = 0; counter < maxcand; ++counter)
-		for (size_t sec = counter+1; sec < maxcand; ++sec)
+	for (size_t counter = 0; counter < maxcand; ++counter) {
+		for (size_t sec = counter+1; sec < maxcand; ++sec) {
 			if (cmat_a[counter][sec] ^ cmat_b[counter][sec]) {
 				++mismatch_count;
 			}
+		}
+	}
 
 	return (mismatch_count);
 }
@@ -212,10 +214,10 @@ void mw_kemeny::recurse_ranking(const std::vector<q_ballot> & ballots,
 
 // Make properly recursive later
 
-council_t mw_kemeny::get_council(size_t council_size,
-	size_t num_candidates, const election_t & vballots) const {
+council_t mw_kemeny::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
-	election_t compressed_ballots = btools.compress(vballots);
+	election_t compressed_ballots = btools.compress(ballots);
 
 	std::vector<int> rank(num_candidates, 0);
 	iota(rank.begin(), rank.end(), 0);

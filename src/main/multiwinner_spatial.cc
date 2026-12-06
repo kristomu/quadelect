@@ -1109,8 +1109,7 @@ int main(int argc, char * * argv) {
 			}
 
 			std::list<size_t> council = e_methods[counter].method()->
-				get_council(council_size,
-					num_candidates, ballots);
+				get_council(ballots, num_candidates, council_size);
 
 			error = get_error(council, num_candidates,
 					council_size, population_profiles,

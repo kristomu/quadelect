@@ -68,8 +68,8 @@ class fc_kemeny : public multiwinner_method {
 		bool use_continuous;
 
 	public:
-		council_t get_council(size_t council_size, size_t num_candidates,
-			const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		fc_kemeny(bool continuous_in) {
 			use_continuous = continuous_in;

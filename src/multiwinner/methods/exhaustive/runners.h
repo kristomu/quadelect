@@ -27,8 +27,8 @@ class global_exhaustive_maxsum_runner : public multiwinner_method {
 		std::shared_ptr<exhaustive_method> method_ref;
 
 	public:
-		council_t get_council(size_t council_size,
-			size_t num_candidates, const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		std::string name() const {
 			return method_ref->name();
@@ -49,8 +49,8 @@ class global_exhaustive_maxmin_runner : public multiwinner_method {
 		std::shared_ptr<exhaustive_method> method_ref;
 
 	public:
-		council_t get_council(size_t council_size,
-			size_t num_candidates, const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		std::string name() const {
 			return "Maxmin " + method_ref->name();
@@ -73,8 +73,8 @@ class sequential_exhaustive_runner : public multiwinner_method {
 		std::shared_ptr<exhaustive_method> method_ref;
 
 	public:
-		council_t get_council(size_t council_size,
-			size_t num_candidates, const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		std::string name() const {
 			return "Sequential " + method_ref->name();

@@ -11,8 +11,8 @@
 #include <iterator>
 
 council_t global_exhaustive_maxsum_runner::get_council(
-	size_t council_size, size_t num_candidates,
-	const election_t & ballots) const {
+	const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	std::vector<size_t> eligible(num_candidates);
 	std::iota(eligible.begin(), eligible.end(), 0);
@@ -45,8 +45,8 @@ council_t global_exhaustive_maxsum_runner::get_council(
 }
 
 council_t global_exhaustive_maxmin_runner::get_council(
-	size_t council_size, size_t num_candidates,
-	const election_t & ballots) const {
+	const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	std::vector<size_t> eligible(num_candidates);
 	std::iota(eligible.begin(), eligible.end(), 0);
@@ -79,8 +79,8 @@ council_t global_exhaustive_maxmin_runner::get_council(
 }
 
 council_t sequential_exhaustive_runner::get_council(
-	size_t council_size, size_t num_candidates,
-	const election_t & ballots) const {
+	const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	std::vector<size_t> chosen;
 	std::vector<bool> is_eligible(num_candidates, true);

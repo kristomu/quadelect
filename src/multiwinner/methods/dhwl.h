@@ -12,9 +12,8 @@ class reweighted_condorcet : public multiwinner_method {
 		std::shared_ptr<pairwise_method> base;
 
 	public:
-		council_t get_council(size_t council_size,
-			size_t num_candidates,
-			const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		std::string name() const {
 			return ("DHwL(" + base->name() + ")");

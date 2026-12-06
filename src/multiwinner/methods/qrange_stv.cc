@@ -1,7 +1,7 @@
 #include "qrange_stv.h"
 
-std::vector<double> QRangeSTV::count_score(size_t num_candidates,
-	const election_t & ballots,
+std::vector<double> QRangeSTV::count_score(
+	const election_t & ballots, size_t num_candidates,
 	const std::list<double> & weights) const {
 
 	std::list<double>::const_iterator wpos = weights.begin();
@@ -25,12 +25,12 @@ std::vector<double> QRangeSTV::count_score(size_t num_candidates,
 	return (score);
 }
 
-ordering QRangeSTV::get_possible_winners(size_t num_candidates,
-	const election_t & ballots,
+ordering QRangeSTV::get_possible_winners(
+	const election_t & ballots, size_t num_candidates,
 	const std::list<double> & weights) const {
 
-	std::vector<double> raw_score = count_score(num_candidates, ballots,
-			weights);
+	std::vector<double> raw_score = count_score(
+			ballots, num_candidates, weights);
 
 	ordering out;
 
@@ -70,10 +70,8 @@ election_t QRangeSTV::normalize_ballots(const
 		dest.contents.clear();
 		for (ordering::const_iterator opos = pos->contents.begin();
 			opos != pos->contents.end(); ++opos)
-			dest.contents.insert(candscore(opos->
-					get_candidate_num(),
-					norm(minval, opos->
-						get_score(),
+			dest.contents.insert(candscore(opos->get_candidate_num(),
+					norm(minval, opos->get_score(),
 						maxval)));
 		toRet.push_back(dest);
 	}
@@ -81,9 +79,9 @@ election_t QRangeSTV::normalize_ballots(const
 	return (toRet);
 }
 
-int QRangeSTV::elect_next(size_t council_size, size_t num_candidates,
+int QRangeSTV::elect_next(election_t & altered_ballots,
 	std::vector<bool> & elected,
-	election_t & altered_ballots) const {
+	size_t num_candidates, size_t council_size) const {
 
 	// Get normal and quadratic count. The normal count is used for
 	// determining if any candidate has a Droop quota. The quadratic
@@ -171,20 +169,21 @@ int QRangeSTV::elect_next(size_t council_size, size_t num_candidates,
 	return (winner);
 }
 
-council_t QRangeSTV::get_council(size_t council_size,
-	size_t num_candidates,
-	const election_t & ballots) const {
+council_t QRangeSTV::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	election_t x = normalize_ballots(ballots);
 
 	council_t council;
 	std::vector<bool> elected(num_candidates, false);
 
-	for (size_t counter = 0; counter < council_size; ++counter) {
+	for (size_t elected_cands = 0; elected_cands < council_size;
+		++elected_cands) {
+
 		// Ow, me side effects!
-		council.push_back(elect_next(council_size - counter,
-				num_candidates, elected, x));
+		council.push_back(elect_next(x, elected,
+				num_candidates, council_size - elected_cands));
 	}
 
-	return (council);
+	return council;
 }

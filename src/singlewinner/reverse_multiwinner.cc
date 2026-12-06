@@ -52,7 +52,7 @@ std::pair<ordering, bool> reverse_multiwinner::elect_inner(
 
 	// Elect n-1 of n candidates.
 	council_t council = base_method->get_council(
-			num_hopefuls-1, num_hopefuls, reversed);
+			reversed, num_hopefuls, num_hopefuls-1);
 
 	// Turn the council output back into ordinary candidate indices
 	// (undoing the hopefuls-only transformation).

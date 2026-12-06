@@ -391,9 +391,8 @@ std::set<int> mono_webster_640::check_one_brute() const {
 	return (origc);
 }
 
-council_t mono_webster_640::get_council(size_t council_size,
-	size_t num_candidates,
-	const election_t & ballots) const {
+council_t mono_webster_640::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	// Turn the input into a list of solid coalitions. (Put this code
 	// elsewhere?)

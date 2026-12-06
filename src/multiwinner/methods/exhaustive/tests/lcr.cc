@@ -68,7 +68,7 @@ TYPED_TEST(LeftCenterRightTest, SingleWinnerLCRElectsCenter) {
 		get_ballot_group(10, { {0, 1.0}, {2, 0.5}, {1, 0} })
 	};
 
-	EXPECT_EQ(method.get_council(1, 3, lcr_election),
+	EXPECT_EQ(method.get_council(lcr_election, 3, 1),
 		desired_outcome);
 
 }
@@ -87,7 +87,7 @@ TYPED_TEST(LeftCenterRightTest, TwoWinnerLCRElectsWings) {
 		get_ballot_group(10, { {0, 1.0}, {2, 0.5}, {1, 0} })
 	};
 
-	EXPECT_EQ(method.get_council(2, 3, lcr_election),
+	EXPECT_EQ(method.get_council(lcr_election, 3, 2),
 		desired_outcome);
 }
 
@@ -115,6 +115,6 @@ TEST(SequentialHarmonicVoting, TwoWinnerLCRHouseMonotone) {
 		get_ballot_group(10, { {0, 1.0}, {2, 0.5}, {1, 0} })
 	};
 
-	EXPECT_EQ(s_harmonic.get_council(2, 3, lcr_election),
+	EXPECT_EQ(s_harmonic.get_council(lcr_election, 3, 2),
 		desired_outcome);
 }

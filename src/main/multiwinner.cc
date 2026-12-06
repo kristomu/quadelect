@@ -118,7 +118,7 @@ int main() {
 			// Elect using, say, QPQ.
 
 			std::vector<size_t> qpq_council = QPQ(delta, true).get_council(
-					num_seats, num_candidates, p_e.ballots);
+					p_e.ballots, num_candidates, num_seats);
 
 			double disprop = btest.get_error(qpq_council);
 

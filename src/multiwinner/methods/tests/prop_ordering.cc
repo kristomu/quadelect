@@ -27,7 +27,7 @@ std::vector<std::string> interpret_ballots_get_outcome(
 	size_t num_candidates = interpreted_election.first.size();
 
 	council_t outcome = method->get_ordered_council(
-			num_candidates, interpreted_election.second);
+			interpreted_election.second, num_candidates);
 
 	std::vector<std::string> winners;
 
@@ -321,8 +321,8 @@ TEST(SchulzeSTV, OverflowWith100Cands50Seats) {
 		ballot_group(1, large_ordering, true, false));
 
 	EXPECT_THROW(
-		SSTV.get_council(num_seats,
-			num_candidates, election),
+		SSTV.get_council(election, num_candidates,
+			num_seats),
 		std::invalid_argument);
 }
 

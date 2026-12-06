@@ -48,9 +48,8 @@ std::vector<bool> STV::get_btr_stv_hopefuls(const ordering & count,
 // If eliminate is false, when deciding what candidate to remove from
 // consideration, we use the original (all candidates included) Plurality
 // ranking. Otherwise, we eliminate as in STV.
-council_t STV::get_council(size_t council_size,
-	size_t num_candidates,
-	const election_t & ballots) const {
+council_t STV::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	// STV rules (Senatorial rules, as they're the easiest to compute):
 	// 	While we have candidates remaining:

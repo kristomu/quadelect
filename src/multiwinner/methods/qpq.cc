@@ -1,8 +1,9 @@
 #include "qpq.h"
 
-ordering::const_iterator QPQ::ballot_contribution(const std::vector<bool> &
-	eliminated, const std::vector<bool> & elected,
-	const ballot_group & ballot) const {
+ordering::const_iterator QPQ::ballot_contribution(
+	const ballot_group & ballot,
+	const std::vector<bool> & elected,
+	const std::vector<bool> & eliminated) const {
 
 	// Find out which candidate this ballot "contributes" to - i.e the
 	// first non-elected, non-eliminated candidate. If there is none
@@ -12,16 +13,16 @@ ordering::const_iterator QPQ::ballot_contribution(const std::vector<bool> &
 		opos != ballot.contents.end(); ++opos)
 		if (!eliminated[opos->get_candidate_num()] && !elected[
 				opos->get_candidate_num()]) {
-			return (opos);
+			return opos;
 		}
 
-	return (ballot.contents.end());
+	return ballot.contents.end();
 }
 
-double QPQ::getC(size_t council_size, size_t num_candidates) const {
+double QPQ::getC(size_t num_candidates, size_t council_size) const {
 
 	if (C_val != -1) {
-		return (C_val);
+		return C_val;
 	}
 
 	// So C_val == 1, hence we're using Warren's dynamic scheme.
@@ -32,13 +33,14 @@ double QPQ::getC(size_t council_size, size_t num_candidates) const {
 	// be decreased accordingly..
 	double K = num_candidates/(double)council_size;
 
-	return ((1/K) * log(K/(1-exp(-K))));
+	return (1/K) * log(K/(1-exp(-K)));
 }
 
 // It now handles compressed ballots, although they may skew the tiebreak.
-council_t QPQ::get_council(std::vector<bool> & eliminated,
-	size_t council_size, size_t num_candidates, int num_voters,
-	const election_t & ballots, bool restart_on_elimination) const {
+council_t QPQ::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size,
+	std::vector<bool> & eliminated,
+	size_t num_voters, bool restart_on_elimination) const {
 
 	// Algorithm:
 	// The method proceeds in stages. At each stage, each ballot is said to
@@ -83,7 +85,7 @@ council_t QPQ::get_council(std::vector<bool> & eliminated,
 
 	size_t counter;
 
-	double C = getC(council_size, num_candidates);
+	double C = getC(num_candidates, council_size);
 	assert(C > 0);
 
 	while (num_elected < council_size) {
@@ -128,7 +130,7 @@ council_t QPQ::get_council(std::vector<bool> & eliminated,
 
 		for (pos = ballots.begin(); pos != ballots.end(); ++pos) {
 			ordering::const_iterator contribute =
-				ballot_contribution(eliminated, elected, *pos);
+				ballot_contribution(*pos, elected, eliminated);
 
 			if (contribute == pos->contents.end()) {
 				inactive_ballot_fraction +=
@@ -215,8 +217,8 @@ council_t QPQ::get_council(std::vector<bool> & eliminated,
 			for (pos = ballots.begin(); pos != ballots.end();
 				++pos) {
 				ordering::const_iterator contribute =
-					ballot_contribution(eliminated,
-						elected, *pos);
+					ballot_contribution(*pos, eliminated,
+						elected);
 				// XXX: Really should use another sentinel mechanism and
 				// have highest/lowest be size_t
 				if (contribute->get_candidate_num() == (size_t)highest) {
@@ -240,29 +242,25 @@ council_t QPQ::get_council(std::vector<bool> & eliminated,
 			++num_eliminated;
 
 			if (restart_on_elimination) {
-				return (get_council(eliminated, council_size,
-							num_candidates,
-							num_voters,
-							ballots,
-							restart_on_elimination)
-					);
+				return get_council(ballots, num_candidates,
+						council_size, eliminated, num_voters,
+						restart_on_elimination);
 			}
 		}
 	}
 
-	return (council);
+	return council;
 }
 
-council_t QPQ::get_council(size_t council_size,
-	size_t num_candidates,
-	const election_t & ballots) const {
+council_t QPQ::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	std::vector<bool> eliminated(num_candidates, false);
 
 	int num_voters = ballots.size();
 
-	return (get_council(eliminated, council_size, num_candidates, num_voters,
-				ballots, recursive));
+	return get_council(ballots, num_candidates,
+			council_size, eliminated, num_voters, recursive);
 }
 
 std::string QPQ::name() const {

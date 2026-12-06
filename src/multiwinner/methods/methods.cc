@@ -10,8 +10,8 @@
 
 // ------------------ Majoritarian --------------
 
-council_t majoritarian_council::get_council(size_t council_size,
-	size_t num_candidates, const election_t & ballots) const {
+council_t majoritarian_council::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	// First get the ordering
 
@@ -40,9 +40,8 @@ council_t majoritarian_council::get_council(size_t council_size,
 
 // ------------------ Random --------------
 
-council_t random_council::get_council(size_t council_size,
-	size_t num_candidates,
-	const election_t & ballots) const {
+council_t random_council::get_council(const election_t & ballots,
+	size_t num_candidates, size_t council_size) const {
 
 	// First generate a candidate list 0..num_candidates. Then shuffle
 	// them randomly and pick the first council_size number.
@@ -64,8 +63,9 @@ council_t random_council::get_council(size_t council_size,
 
 // ---------------- Multiplicative voter-based reweighting. ------------
 
-council_t mult_ballot_reweighting::get_council(size_t council_size,
-	size_t num_candidates, const election_t & ballots) const {
+council_t mult_ballot_reweighting::get_council(
+	const election_t & ballots, size_t num_candidates,
+	size_t council_size) const {
 
 	// first get the social ordering for the entire ballot set. Once that's
 	// done, pick the unelected candidate that's closest to the winner (and
@@ -169,8 +169,9 @@ council_t mult_ballot_reweighting::get_council(size_t council_size,
 // to just keep them and use the same weighted positional scale, but that would
 // be a bit weird. TODO? Make that a parameter?
 
-council_t addt_ballot_reweighting::get_council(size_t council_size,
-	size_t num_candidates, const election_t & ballots) const {
+council_t addt_ballot_reweighting::get_council(
+	const election_t & ballots, size_t num_candidates,
+	size_t council_size) const {
 
 	// First get the original weightings and count the number of ballots.
 

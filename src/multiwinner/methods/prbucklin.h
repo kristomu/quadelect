@@ -17,10 +17,10 @@ class set_pr_bucklin : public multiwinner_method {
 			size_t seats) const;
 
 	public:
-		council_t get_council(size_t council_size, size_t num_candidates,
-			const election_t & ballots) const;
+		council_t get_council(const election_t & ballots,
+			size_t num_candidates, size_t council_size) const;
 
 		std::string name() const {
-			return ("Set PR Bucklin");
+			return "Set PR Bucklin";
 		}
 };
