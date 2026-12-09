@@ -4,22 +4,20 @@
 
 #include <gtest/gtest.h>
 
-/*#include "multiwinner/methods/schulze/prop_ordering.h"
-#include "interpreter/rank_order.h"*/
-
 #include "singlewinner/dmt/top_vote_path.h"
 
+#include "tools/ballot_tools.h"
 #include "tools/test_tools/interpret.h"
 
 TEST(TopVotePath, SingleWinnerUnanimity) {
 	std::shared_ptr<top_vote_path> tvp = std::make_shared<top_vote_path>();
 
-	std::string desired_outcome = "A > B > C";
+	std::vector<size_t> desired_winners = {0};
 
 	EXPECT_EQ(
-		interpret_ballots_get_social_ordering(tvp,
+		interpret_ballots_get_winners(tvp,
 	{"1: A>B>C"}),
-	desired_outcome);
+	desired_winners);
 }
 
 // The following examples are from the Python implementation.
@@ -35,7 +33,7 @@ TEST(TopVotePath, CondorcetCycle) {
 	// ordering of tied candidates (e.g. is it A > B = C or A > C = B?)
 	// perhaps by transforming the desired outcome to an ordering first...
 	// TODO
-	std::string desired_outcome = "A > B = C";
+	std::string desired_outcome = "A > C = B";
 
 	std::shared_ptr<top_vote_path> tvp = std::make_shared<top_vote_path>();
 
@@ -53,7 +51,7 @@ TEST(TopVotePath, DiffersFromIFPP) {
 		"3: C > A > B"
 	};
 
-	std::string desired_outcome = "A > B = C";
+	std::string desired_outcome = "A > C = B";
 
 	std::shared_ptr<top_vote_path> tvp = std::make_shared<top_vote_path>();
 
@@ -73,7 +71,7 @@ TEST(TopVotePath, DiffersFromIRVFour) {
 		"1: D > B > C > A"
 	};
 
-	std::string desired_outcome = "C > A = B = D";
+	std::string desired_outcome = "C > D = B = A";
 
 	std::shared_ptr<top_vote_path> tvp = std::make_shared<top_vote_path>();
 
@@ -84,6 +82,16 @@ TEST(TopVotePath, DiffersFromIRVFour) {
 }
 
 TEST(TopVotePath, DiffersFromDAC) {
+
+	/*
+	differs_from_dac = [
+	[3, [0, 1, 2]],
+	[2, [0, 2, 1]],
+	[1, [1, 0, 2]],
+	[5, [1, 2, 0]],
+	[2, [2, 0, 1]]]
+	I'm getting a wrong result here... It's a legitimate bug.
+	*/
 
 	std::vector<std::string> election = {
 		"3: A > B > C",

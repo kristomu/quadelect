@@ -20,9 +20,21 @@
 
 #pragma once
 
-#include "../method.h"
+#include "singlewinner/method.h"
+
+#include "resistant/subelections.h" // For the subelections class
 
 class top_vote_path : public election_method {
+	private:
+		void recurse_path(const std::vector<bool> & hopefuls,
+			std::vector<size_t> & non_leaves, size_t leaf,
+			const subelections & se,
+			std::vector<bool> & has_path_to,
+			std::vector<bool> & is_on_path) const;
+
+		std::vector<std::vector<bool> > get_path_matrix(
+			const std::vector<bool> & hopefuls,
+			const subelections & se) const;
 
 	public:
 		std::pair<ordering, bool> elect_inner(

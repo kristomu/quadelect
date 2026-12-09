@@ -27,7 +27,7 @@ class subelections {
 
 		std::vector<std::vector<bool > > hopeful_power_set;
 		std::vector<std::vector<double> > first_pref_scores;
-		std::vector<int> num_remaining_candidates;
+		std::vector<size_t> num_remaining_candidates;
 		std::vector<double> num_remaining_voters;
 
 		// The hopefuls that make up the full election.
@@ -50,6 +50,10 @@ class subelections {
 		disqual_tensor get_level_disqualifications(
 			const std::vector<bool> & hopefuls,
 			bool cumulative) const;
+
+		size_t get_num_subelections() const {
+			return hopeful_power_set.size();
+		}
 
 		// I'm not sure which is better; IFPP Method X uses
 		// whole, and this uses fractional. Probably fractional.

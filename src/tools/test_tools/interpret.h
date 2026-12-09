@@ -7,12 +7,11 @@
 #include "interpreter/rank_order.h"
 #include "tools/tools.h"
 
-std::string interpret_ballots_get_social_ordering(
+ordering interpret_ballots_get_outcome(
 	const std::shared_ptr<election_method> & method,
 	const std::vector<std::string> & ballots) {
 
 	rank_order_int interpreter;
-	ordering_tools otools;
 
 	// Returns a pair: the first is a map from candidate
 	// names to integers, and the second is an election (ballot set).
@@ -25,10 +24,25 @@ std::string interpret_ballots_get_social_ordering(
 	ordering outcome = method->elect(
 			interpreted_election.second, num_candidates);
 
-	std::string outcome_text = otools.ordering_to_text(
-			outcome, false);
+	return outcome;
+}
 
-	return outcome_text;
+std::string interpret_ballots_get_social_ordering(
+	const std::shared_ptr<election_method> & method,
+	const std::vector<std::string> & ballots) {
+
+	return ordering_tools::ordering_to_text(
+			interpret_ballots_get_outcome(
+				method, ballots), false);
+}
+
+std::vector<size_t> interpret_ballots_get_winners(
+	const std::shared_ptr<election_method> & method,
+	const std::vector<std::string> & ballots) {
+
+	return ordering_tools::get_winners(
+			interpret_ballots_get_outcome(
+				method, ballots));
 }
 
 /* TODO

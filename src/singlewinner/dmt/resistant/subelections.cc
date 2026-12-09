@@ -24,7 +24,7 @@ void subelections::count_subelections(
 
 	for (const std::vector<bool> & candidate_selection: hopeful_power_set) {
 
-		int num_remaining_candidates_here = 0;
+		size_t num_remaining_candidates_here = 0;
 
 		for (size_t i = 0; i < candidate_selection.size(); ++i) {
 			if (candidate_selection[i]) {
