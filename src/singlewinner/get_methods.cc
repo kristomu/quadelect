@@ -237,6 +237,8 @@ std::vector<std::shared_ptr<election_method> > get_singlewinner_methods(
 	all_methods.push_back(std::make_shared<nanson>(PT_WHOLE, true));
 	all_methods.push_back(std::make_shared<btr_irv>(PT_WHOLE, true));
 
+	all_methods.push_back(std::make_shared<top_vote_path>());
+
 	all_methods.push_back(std::make_shared<donated_contingent_vote>());
 
 	all_methods.push_back(std::make_shared<hash_random_cand>());
