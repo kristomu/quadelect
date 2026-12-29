@@ -401,6 +401,7 @@ add_executable(rs_monotonicity src/design/resistant/monotone.cc)
 enable_testing()
 
 add_executable(run_tests
+	src/stats/quasirandom/tests/r_sequence.cc
 	src/multiwinner/score_aggregation/tests/leximin_scores.cc
 	src/multiwinner/methods/tests/shuntsstv.cc
 	src/multiwinner/methods/tests/prop_ordering.cc
