@@ -60,7 +60,7 @@ double r_sequence::next_double() {
 	if (query_pos == R_SEQ_NOT_INITED) {
 		throw std::logic_error("next_double without start_query");
 	}
-	return current_state[query_pos++];
+	return current_point[query_pos++];
 }
 
 uint64_t r_sequence::next_long() {
